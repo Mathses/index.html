@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sports for International Students in Lille</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0; 
+      padding: 0;
+      background: #f7f8fa;
+      color: #222;
+    }
+    header {
+      background: #004aad;
+      color: white;
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    header h1 {
+      margin: 0;
+      font-size: 1.2rem;
+    }
+    nav a {
+      color: white;
+      margin-left: 1rem;
+      text-decoration: none;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+    nav a.active {
+      font-weight: bold;
+      text-decoration: underline;
+    }
+    main {
+      padding: 1.5rem 2rem;
+    }
+    section {
+      display: none;
+      margin-bottom: 2rem;
+      background: white;
+      border-radius: 8px;
+      padding: 1rem 1.5rem;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.1);
+    }
+    section.active {
+      display: block;
+    }
+    h2 {
+      border-bottom: 2px solid #004aad;
+      padding-bottom: 0.3rem;
+      margin-bottom: 1rem;
+      color: #004aad;
+    }
+    .activity-card, .box-card {
+      border: 1px solid #ddd;
+      border-radius: 6px;
+      padding: 0.8rem 1rem;
+      margin-bottom: 0.8rem;
+      background: #fafbfc;
+    }
+    .activity-card h3, .box-card h3 {
+      margin-top: 0;
+      color: #333;
+    }
+    .btn {
+      padding: 0.5rem 1rem;
+      background: #004aad;
+      color: white;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 0.9rem;
+    }
+    .btn:disabled {
+      background: #aaa;
+      cursor: not-allowed;
+    }
+    .map-placeholder {
+      height: 250px;
+      border: 2px dashed #004aad;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #004aad;
+      background: #eef2fe;
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <h1>Sports for International Students in Lille</h1>
+    <nav>
+      <a class="active" data-section="activities">Activities</a>
+      <a data-section="activities-map">Map</a>
+      <a data-section="boxes">Equipment Boxes</a>
+      <a data-section="login">Login</a>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- Activities -->
+    <section id="activities" class="active">
+      <h2>🏃‍♀️ Activities List</h2>
+
+      <div class="activity-card">
+        <h3>⚽ Football at Citadelle Park</h3>
+        <p><strong>Date:</strong> June 10, 18:00</p>
+        <p><strong>Participants:</strong> <span class="count" data-max="10">4</span> / 10</p>
+        <p><strong>Location:</strong> Lille Citadelle</p>
+        <button class="btn join-btn">Join</button>
+      </div>
+
+      <div class="activity-card">
+        <h3>🏀 Basketball at Vauban</h3>
+        <p><strong>Date:</strong> June 12, 16:30</p>
+        <p><strong>Participants:</strong> <span class="count" data-max="8">7</span> / 8</p>
+        <p><strong>Location:</strong> Vauban Court</p>
+        <button class="btn join-btn">Join</button>
+      </div>
+
+      <div class="activity-card">
+        <h3>🏐 Volleyball at Pont de Bois</h3>
+        <p><strong>Date:</strong> June 14, 17:00</p>
+        <p><strong>Participants:</strong> <span class="count" data-max="12">11</span> / 12</p>
+        <p><strong>Location:</strong> Campus Pont de Bois</p>
+        <button class="btn join-btn">Join</button>
+      </div>
+
+      <button class="btn">+ Create New Activity</button>
+    </section>
+
+    <!-- Map -->
+    <section id="activities-map">
+      <h2>🗺️ Activities Map</h2>
+      <div class="map-placeholder" id="map-box">[Map with activity markers ⚽ 🏀 🏐]<br><br>
+        <button id="toggle-map-btn" class="btn">Toggle: Show Boxes</button>
+      </div>
+    </section>
+
+    <!-- Equipment Boxes -->
+    <section id="boxes">
+      <h2>🎒 Equipment Boxes</h2>
+
+      <div class="box-card">
+        <h3>Box A — Citadelle Park</h3>
+        <p><strong>Equipment Type:</strong> Footballs, Cones</p>
+        <p><strong>Partner:</strong> ESN Lille</p>
+      </div>
+
+      <div class="box-card">
+        <h3>Box B — Campus Pont de Bois</h3>
+        <p><strong>Equipment Type:</strong> Volleyballs, Nets</p>
+        <p><strong>Partner:</strong> University of Lille Sports</p>
+      </div>
+
+      <div class="map-placeholder">[Map showing box locations 🎒]</div>
+    </section>
+
+    <!-- Login -->
+    <section id="login">
+      <h2>🔐 Login</h2>
+      <form id="login-form" onsubmit="event.preventDefault(); alert('Demo login — no backend yet!');">
+        <p><label>Email:<br><input type="email" placeholder="name@example.com" required/></label></p>
+        <p><label>Password:<br><input type="password" placeholder="********" required/></label></p>
+        <button type="submit" class="btn">Login</button>
+      </form>
+      <p>Don’t have an account? <a href="#">Sign up</a></p>
+    </section>
+
+  </main>
+
+  <script>
+    // -------- Navigation switching --------
+    const navLinks = document.querySelectorAll("nav a");
+    const sections = document.querySelectorAll("main section");
+
+    navLinks.forEach(link => {
+      link.addEventListener("click", () => {
+        // highlight
+        navLinks.forEach(l => l.classList.remove("active"));
+        link.classList.add("active");
+        // show section
+        sections.forEach(sec => sec.classList.remove("active"));
+        document.getElementById(link.dataset.section).classList.add("active");
+      });
+    });
+
+    // -------- Join/Leave buttons --------
+    document.querySelectorAll(".join-btn").forEach(button => {
+      button.addEventListener("click", () => {
+        const countSpan = button.parentElement.querySelector(".count");
+        let count = parseInt(countSpan.textContent);
+        const max = parseInt(countSpan.dataset.max);
+
+        if (button.textContent === "Join") {
+          if (count < max) {
+            countSpan.textContent = ++count;
+            button.textContent = "Leave";
+            button.style.background = "#d9534f";
+          } else {
+            alert("This activity is full!");
+          }
+        } else {
+          countSpan.textContent = --count;
+          button.textContent = "Join";
+          button.style.background = "#004aad";
+        }
+      });
+    });
+
+    // -------- Toggle Map Placeholder --------
+    const toggleBtn = document.getElementById("toggle-map-btn");
+    const mapBox = document.getElementById("map-box");
+    let showingActivities = true;
+
+    toggleBtn.addEventListener("click", () => {
+      showingActivities = !showingActivities;
+      if (showingActivities) {
+        mapBox.innerHTML = "[Map with activity markers ⚽ 🏀 🏐]<br><br><button id='toggle-map-btn' class='btn'>Toggle: Show Boxes</button>";
+      } else {
+        mapBox.innerHTML = "[Map showing sports boxes 🎒]<br><br><button id='toggle-map-btn' class='btn'>Toggle: Show Activities</button>";
+      }
+      // rebind toggle listener (since innerHTML resets element)
+      mapBox.querySelector("#toggle-map-btn").addEventListener("click", () => toggleBtn.click());
+    });
+  </script>
+</body>
+</html>
